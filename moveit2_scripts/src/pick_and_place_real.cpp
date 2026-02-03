@@ -107,7 +107,7 @@ public:
     std::this_thread::sleep_for(std::chrono::milliseconds(15));
     // setup the gripper target by pose name
     RCLCPP_INFO(LOGGER, "Preparing Gripper Value...");
-    setup_named_pose_gripper("open");
+    setup_named_pose_gripper("gripper_open");
     // plan and execute the trajectory
     RCLCPP_INFO(LOGGER, "Planning Gripper Action...");
     plan_trajectory_gripper();
