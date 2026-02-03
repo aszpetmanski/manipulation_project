@@ -119,20 +119,69 @@ public:
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     // setup the cartesian target
     RCLCPP_INFO(LOGGER, "Preparing Cartesian Trajectory...");
-    setup_waypoints_target(+0.000, +0.000, -0.110);
+    setup_waypoints_target(+0.000, +0.000, -0.10);
     // plan and execute the trajectory
     RCLCPP_INFO(LOGGER, "Planning Cartesian Trajectory...");
     plan_trajectory_cartesian();
     RCLCPP_INFO(LOGGER, "Executing Cartesian Trajectory...");
     execute_trajectory_cartesian();
 
-    // CLOSE GRIPPER
-    RCLCPP_INFO(LOGGER, "Closing Gripper...");
+    // CLOSE GRIPPER1
+    RCLCPP_INFO(LOGGER, "Closing Gripper 1...");
     // wait for few seconds
-    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
     // setup the gripper joint value
     RCLCPP_INFO(LOGGER, "Preparing Gripper Value...");
-    setup_joint_value_gripper(+0.6474); // podnieslismy
+    setup_joint_value_gripper(
+        +0.1565); // 0.6475.  im wiecej tym bardziej zamkniete
+    // plan and execute the trajectory
+    RCLCPP_INFO(LOGGER, "Planning Gripper Action...");
+    plan_trajectory_gripper();
+    RCLCPP_INFO(LOGGER, "Executing Gripper Action...");
+    execute_trajectory_gripper();
+    RCLCPP_INFO(LOGGER, "Gripper Closed");
+
+    // CLOSE GRIPPER2
+    RCLCPP_INFO(LOGGER, "Closing Gripper 2...");
+    // wait for few seconds
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    // setup the gripper joint value
+    RCLCPP_INFO(LOGGER, "Preparing Gripper Value...");
+    setup_joint_value_gripper(
+        +0.5465); // 0.6475.  im wiecej tym bardziej zamkniete
+    // plan and execute the trajectory
+    RCLCPP_INFO(LOGGER, "Planning Gripper Action...");
+    plan_trajectory_gripper();
+    RCLCPP_INFO(LOGGER, "Executing Gripper Action...");
+    execute_trajectory_gripper();
+    RCLCPP_INFO(LOGGER, "Gripper Closed");
+
+    // CLOSE GRIPPER3
+    RCLCPP_INFO(LOGGER, "Closing Gripper 3...");
+    // wait for few seconds
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    // setup the gripper joint value
+    RCLCPP_INFO(LOGGER, "Preparing Gripper Value...");
+    setup_joint_value_gripper(
+        +0.6447); // 0.6475.  im wiecej tym bardziej zamkniete
+    // plan and execute the trajectory
+    RCLCPP_INFO(LOGGER, "Planning Gripper Action...");
+    plan_trajectory_gripper();
+    RCLCPP_INFO(LOGGER, "Executing Gripper Action...");
+    execute_trajectory_gripper();
+    RCLCPP_INFO(LOGGER, "Gripper Closed");
+
+    // wait for few seconds
+    std::this_thread::sleep_for(std::chrono::milliseconds(10000));
+
+    // CLOSE GRIPPER3
+    RCLCPP_INFO(LOGGER, "Closing Gripper 3...");
+    // wait for few seconds
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    // setup the gripper joint value
+    RCLCPP_INFO(LOGGER, "Preparing Gripper Value...");
+    setup_joint_value_gripper(
+        +0.6478); // 0.6475.  im wiecej tym bardziej zamkniete
     // plan and execute the trajectory
     RCLCPP_INFO(LOGGER, "Planning Gripper Action...");
     plan_trajectory_gripper();
@@ -146,7 +195,7 @@ public:
     std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     // setup the cartesian target
     RCLCPP_INFO(LOGGER, "Preparing Cartesian Trajectory...");
-    setup_waypoints_target(+0.000, +0.000, +0.110);
+    setup_waypoints_target(+0.000, +0.000, +0.100);
     // plan and execute the trajectory
     RCLCPP_INFO(LOGGER, "Planning Cartesian Trajectory...");
     plan_trajectory_cartesian();
